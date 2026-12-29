@@ -1,0 +1,1 @@
+{ "entry": "cam-lock", "params": { "panel_thickness": 3.0, "hole_diameter": 16.0 }, "expect": { "reply": { "result": { "panel_thickness_mm": 3.0 } }, "model": { "body_count": 2 } } }

@@ -1,0 +1,1 @@
+{ "entry": "toggle-latch", "params": { "wall": 1.0 }, "expect": { "error": "invalid_input" } }

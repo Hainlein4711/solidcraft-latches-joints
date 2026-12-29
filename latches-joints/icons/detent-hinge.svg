@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Leaf Hinge</title>
+  <path d="M10 14 L28 14 L28 50 L10 50 Z M36 14 L54 14 L54 50 L36 50 Z" fill="#b9ddf8" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round"/>
+  <path d="M28 18 L36 18 L36 46 L28 46 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.3"/>
+</svg>

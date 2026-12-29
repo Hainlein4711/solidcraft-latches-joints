@@ -1,0 +1,373 @@
+{
+  "id": "latches-joints",
+  "name": "Latches & Joints",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Parametric 3D-printable latches, hinges, fluted star thumb knobs, ball-and-socket joints, and quarter-turn panel cam locks.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "updates": {
+    "github": "Hainlein4711/solidcraft-latches-joints"
+  },
+  "runtime": {
+    "module": "latches-joints.wasm",
+    "commands": [
+      "inspect.measure",
+      "sketch.create",
+      "sketch.finish",
+      "sketch.line",
+      "solid.box",
+      "solid.cylinder",
+      "solid.extrude",
+      "solid.revolve",
+      "view.fit"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Latches & Joints",
+        "icon": "icons/latches-joints.svg",
+        "entries": [
+          "toggle-latch",
+          "detent-hinge",
+          "thumb-nut",
+          "ball-joint",
+          "cam-lock"
+        ]
+      }
+    ],
+    "entries": [
+      {
+        "name": "toggle-latch",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Over-Center Toggle Latch",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/toggle-latch.svg",
+          "x-solidcraft-submit-label": "Create Toggle Latch",
+          "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-latches-joints#tools",
+          "properties": {
+            "width": {
+              "type": "number",
+              "title": "Latch width",
+              "default": 24.0,
+              "minimum": 16.0,
+              "maximum": 45.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Size & Fasteners",
+              "description": "Width of the base and catch plates."
+            },
+            "length": {
+              "type": "number",
+              "title": "Combined length",
+              "default": 54.0,
+              "minimum": 35.0,
+              "maximum": 90.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Size & Fasteners",
+              "description": "Combined base and catch plate length."
+            },
+            "screw_size": {
+              "type": "string",
+              "title": "Mounting screw size",
+              "default": "m3",
+              "oneOf": [
+                { "const": "m3", "title": "M3 (Ø3.4 mm)" },
+                { "const": "m4", "title": "M4 (Ø4.4 mm)" },
+                { "const": "m5", "title": "M5 (Ø5.4 mm)" }
+              ],
+              "x-solidcraft-section": "Size & Fasteners",
+              "description": "Mounting hole diameter."
+            },
+            "wall": {
+              "type": "number",
+              "title": "Plate thickness",
+              "default": 3.2,
+              "minimum": 2.4,
+              "maximum": 6.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Fit",
+              "description": "Base, catch, and clevis thickness."
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Pivot & hook clearance",
+              "default": 0.35,
+              "minimum": 0.2,
+              "maximum": 0.8,
+              "unit": "mm",
+              "x-solidcraft-section": "Fit",
+              "description": "Print clearance on pivot bore and hook width."
+            }
+          }
+        }
+      },
+      {
+        "name": "detent-hinge",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Heavy-Duty Leaf Hinge",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/detent-hinge.svg",
+          "x-solidcraft-submit-label": "Create Leaf Hinge",
+          "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-latches-joints#tools",
+          "properties": {
+            "length": {
+              "type": "number",
+              "title": "Hinge length",
+              "default": 50.0,
+              "minimum": 25.0,
+              "maximum": 120.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions",
+              "description": "Total length along the hinge pin axis."
+            },
+            "leaf_width": {
+              "type": "number",
+              "title": "Leaf width",
+              "default": 22.0,
+              "minimum": 14.0,
+              "maximum": 50.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions",
+              "description": "Width of each hinge leaf."
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Leaf thickness",
+              "default": 4.0,
+              "minimum": 2.5,
+              "maximum": 8.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions",
+              "description": "Thickness of the hinge leaves."
+            },
+            "knuckles": {
+              "type": "integer",
+              "title": "Knuckle count (3, 5, or 7)",
+              "default": 5,
+              "minimum": 3,
+              "maximum": 7,
+              "x-solidcraft-section": "Pin & Clearance",
+              "description": "Number of interleaved hinge knuckles (must be odd)."
+            },
+            "pin_diameter": {
+              "type": "number",
+              "title": "Pin diameter",
+              "default": 3.2,
+              "minimum": 2.0,
+              "maximum": 6.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Pin & Clearance",
+              "description": "Hinge pin diameter (e.g. 1.75 mm filament or 3 mm steel rod)."
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Knuckle & bore clearance",
+              "default": 0.3,
+              "minimum": 0.15,
+              "maximum": 0.6,
+              "unit": "mm",
+              "x-solidcraft-section": "Pin & Clearance",
+              "description": "Axial gap between knuckles and radial pin clearance."
+            }
+          }
+        }
+      },
+      {
+        "name": "thumb-nut",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Fluted Star Thumb Knob",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/thumb-nut.svg",
+          "x-solidcraft-submit-label": "Create Thumb Knob",
+          "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-latches-joints#tools",
+          "properties": {
+            "nut_size": {
+              "type": "string",
+              "title": "Hex nut / bolt size",
+              "default": "m5",
+              "oneOf": [
+                { "const": "m3", "title": "M3 (5.5 mm hex)" },
+                { "const": "m4", "title": "M4 (7.0 mm hex)" },
+                { "const": "m5", "title": "M5 (8.0 mm hex)" },
+                { "const": "m6", "title": "M6 (10.0 mm hex)" },
+                { "const": "m8", "title": "M8 (13.0 mm hex)" }
+              ],
+              "x-solidcraft-section": "Knob & Nut",
+              "description": "Metric hex nut/bolt-head pocket and shaft bore."
+            },
+            "outer_diameter": {
+              "type": "number",
+              "title": "Outer diameter",
+              "default": 28.0,
+              "minimum": 16.0,
+              "maximum": 60.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Knob & Nut",
+              "description": "Overall grip diameter."
+            },
+            "height": {
+              "type": "number",
+              "title": "Knob height",
+              "default": 12.0,
+              "minimum": 8.0,
+              "maximum": 28.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Knob & Nut",
+              "description": "Total axial height."
+            },
+            "lobes": {
+              "type": "integer",
+              "title": "Grip lobes",
+              "default": 6,
+              "minimum": 5,
+              "maximum": 10,
+              "x-solidcraft-section": "Knob & Nut",
+              "description": "Number of fluted grip lobes."
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Hex pocket clearance",
+              "default": 0.2,
+              "minimum": 0.1,
+              "maximum": 0.5,
+              "unit": "mm",
+              "x-solidcraft-section": "Knob & Nut",
+              "description": "Press-fit clearance for the hex nut."
+            }
+          }
+        }
+      },
+      {
+        "name": "ball-joint",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Ball-and-Socket Joint",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/ball-joint.svg",
+          "x-solidcraft-submit-label": "Create Ball Joint",
+          "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-latches-joints#tools",
+          "properties": {
+            "ball_diameter": {
+              "type": "number",
+              "title": "Ball diameter",
+              "default": 16.0,
+              "minimum": 10.0,
+              "maximum": 30.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Joint Geometry",
+              "description": "Diameter of the spherical ball."
+            },
+            "stem_length": {
+              "type": "number",
+              "title": "Stem length",
+              "default": 18.0,
+              "minimum": 10.0,
+              "maximum": 45.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Joint Geometry",
+              "description": "Stem height between flange and ball."
+            },
+            "mount_holes": {
+              "type": "boolean",
+              "title": "Flange M3 mount holes",
+              "default": true,
+              "x-solidcraft-section": "Joint Geometry",
+              "description": "Adds two Ø3.4 mm holes to the ball stud base flange."
+            },
+            "wall": {
+              "type": "number",
+              "title": "Socket wall thickness",
+              "default": 2.8,
+              "minimum": 2.0,
+              "maximum": 5.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Fit",
+              "description": "Wall thickness of the slotted snap socket."
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Ball-to-socket clearance",
+              "default": 0.2,
+              "minimum": 0.1,
+              "maximum": 0.5,
+              "unit": "mm",
+              "x-solidcraft-section": "Fit",
+              "description": "Radial clearance inside the socket cup."
+            }
+          }
+        }
+      },
+      {
+        "name": "cam-lock",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Quarter-Turn Panel Cam Lock",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/cam-lock.svg",
+          "x-solidcraft-submit-label": "Create Cam Lock",
+          "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-latches-joints#tools",
+          "properties": {
+            "panel_thickness": {
+              "type": "number",
+              "title": "Panel thickness",
+              "default": 3.0,
+              "minimum": 1.5,
+              "maximum": 12.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Panel & Cam",
+              "description": "Thickness of the door/panel the knob passes through."
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Panel hole diameter",
+              "default": 16.0,
+              "minimum": 10.0,
+              "maximum": 24.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Panel & Cam",
+              "description": "Cutout diameter in the panel."
+            },
+            "cam_reach": {
+              "type": "number",
+              "title": "Cam pawl length",
+              "default": 24.0,
+              "minimum": 14.0,
+              "maximum": 45.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Panel & Cam",
+              "description": "Length of the locking cam pawl."
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Shaft clearance",
+              "default": 0.25,
+              "minimum": 0.15,
+              "maximum": 0.5,
+              "unit": "mm",
+              "x-solidcraft-section": "Panel & Cam",
+              "description": "Radial clearance between knob shaft and panel hole."
+            }
+          }
+        }
+      }
+    ],
+    "limits": {
+      "fuel": 1000000000,
+      "memory_mib": 64,
+      "deadline_ms": 10000
+    }
+  }
+}

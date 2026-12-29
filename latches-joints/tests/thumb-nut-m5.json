@@ -1,0 +1,1 @@
+{ "entry": "thumb-nut", "params": { "nut_size": "m5", "lobes": 6 }, "expect": { "reply": { "result": { "nut_size": "m5", "lobes": 6 } }, "model": { "body_count": 1 } } }

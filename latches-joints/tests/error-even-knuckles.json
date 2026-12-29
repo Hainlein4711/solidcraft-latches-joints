@@ -1,0 +1,1 @@
+{ "entry": "detent-hinge", "params": { "knuckles": 4 }, "expect": { "error": "invalid_input" } }

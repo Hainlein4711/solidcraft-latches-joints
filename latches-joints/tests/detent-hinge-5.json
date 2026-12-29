@@ -1,0 +1,1 @@
+{ "entry": "detent-hinge", "params": { "length": 50.0, "knuckles": 5 }, "expect": { "reply": { "result": { "knuckles": 5 } }, "model": { "body_count": 2 } } }

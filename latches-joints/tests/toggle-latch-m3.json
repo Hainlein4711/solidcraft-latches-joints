@@ -1,0 +1,1 @@
+{ "entry": "toggle-latch", "params": { "width": 24.0, "length": 54.0 }, "expect": { "reply": { "result": { "screw_size": "m3" } }, "model": { "body_count": 2 } } }

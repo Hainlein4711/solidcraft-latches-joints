@@ -1,0 +1,1 @@
+{ "entry": "ball-joint", "params": { "ball_diameter": 16.0, "mount_holes": true }, "expect": { "reply": { "result": { "ball_diameter_mm": 16.0 } }, "model": { "body_count": 2 } } }
