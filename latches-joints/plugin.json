@@ -1,7 +1,7 @@
 {
   "id": "latches-joints",
   "name": "Latches & Joints",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_host_version": "0.68.0",
   "description": "Parametric 3D-printable latches, hinges, fluted star thumb knobs, ball-and-socket joints, and quarter-turn panel cam locks.",
   "capabilities": [
