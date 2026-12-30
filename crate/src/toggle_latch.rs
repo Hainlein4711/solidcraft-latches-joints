@@ -18,6 +18,9 @@ fn screw_hole_d(size: &str) -> f64 {
     match size {
         "m5" => 5.4,
         "m4" => 4.4,
+        "#6-32" => 3.8,
+        "#8-32" => 4.5,
+        "#10-24" => 5.1,
         _ => 3.4,
     }
 }
@@ -26,7 +29,12 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
     Ok(Request {
         width: common::number(params, "width", 24.0, (16.0, 45.0))?,
         length: common::number(params, "length", 54.0, (35.0, 90.0))?,
-        screw_size: common::choice(params, "screw_size", "m3", &["m3", "m4", "m5"])?,
+        screw_size: common::choice(
+            params,
+            "screw_size",
+            "m3",
+            &["m3", "m4", "m5", "#6-32", "#8-32", "#10-24"],
+        )?,
         wall: common::number(params, "wall", 3.2, (2.4, 6.0))?,
         clearance: common::number(params, "clearance", 0.35, (0.2, 0.8))?,
     })
@@ -157,5 +165,9 @@ mod tests {
     fn toggle_creates_two_bodies() {
         let r = request(&json!({})).unwrap();
         assert_eq!(steps(&r, 0.0).iter().filter(|s| s.creates).count(), 2);
+        let r_us = request(&json!({"screw_size": "#8-32"})).unwrap();
+        assert_eq!(r_us.screw_size, "#8-32");
+        let r_us2 = request(&json!({"screw_size": "#10-24"})).unwrap();
+        assert_eq!(r_us2.screw_size, "#10-24");
     }
 }

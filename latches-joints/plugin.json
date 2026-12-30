@@ -1,7 +1,7 @@
 {
   "id": "latches-joints",
   "name": "Latches & Joints",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "min_host_version": "0.68.0",
   "description": "Parametric 3D-printable latches, hinges, fluted star thumb knobs, ball-and-socket joints, and quarter-turn panel cam locks.",
   "capabilities": [
@@ -74,9 +74,30 @@
               "title": "Mounting screw size",
               "default": "m3",
               "oneOf": [
-                { "const": "m3", "title": "M3 (Ø3.4 mm)" },
-                { "const": "m4", "title": "M4 (Ø4.4 mm)" },
-                { "const": "m5", "title": "M5 (Ø5.4 mm)" }
+                {
+                  "const": "m3",
+                  "title": "M3 (Ø3.4 mm)"
+                },
+                {
+                  "const": "m4",
+                  "title": "M4 (Ø4.4 mm)"
+                },
+                {
+                  "const": "m5",
+                  "title": "M5 (Ø5.4 mm)"
+                },
+                {
+                  "const": "#6-32",
+                  "title": "#6-32 UNC (Ø3.8 mm)"
+                },
+                {
+                  "const": "#8-32",
+                  "title": "#8-32 UNC (Ø4.5 mm)"
+                },
+                {
+                  "const": "#10-24",
+                  "title": "#10-24 UNC (Ø5.1 mm)"
+                }
               ],
               "x-solidcraft-section": "Size & Fasteners",
               "description": "Mounting hole diameter."
@@ -195,14 +216,45 @@
               "title": "Hex nut / bolt size",
               "default": "m5",
               "oneOf": [
-                { "const": "m3", "title": "M3 (5.5 mm hex)" },
-                { "const": "m4", "title": "M4 (7.0 mm hex)" },
-                { "const": "m5", "title": "M5 (8.0 mm hex)" },
-                { "const": "m6", "title": "M6 (10.0 mm hex)" },
-                { "const": "m8", "title": "M8 (13.0 mm hex)" }
+                {
+                  "const": "m3",
+                  "title": "M3 (5.5 mm hex)"
+                },
+                {
+                  "const": "m4",
+                  "title": "M4 (7.0 mm hex)"
+                },
+                {
+                  "const": "m5",
+                  "title": "M5 (8.0 mm hex)"
+                },
+                {
+                  "const": "m6",
+                  "title": "M6 (10.0 mm hex)"
+                },
+                {
+                  "const": "m8",
+                  "title": "M8 (13.0 mm hex)"
+                },
+                {
+                  "const": "#6-32",
+                  "title": "#6-32 UNC (7.9 mm hex)"
+                },
+                {
+                  "const": "#8-32",
+                  "title": "#8-32 UNC (8.7 mm hex)"
+                },
+                {
+                  "const": "#10-24",
+                  "title": "#10-24 UNC (9.5 mm hex)"
+                },
+                {
+                  "const": "1/4-20",
+                  "title": "1/4-20 UNC (11.1 mm hex)"
+                }
               ],
               "x-solidcraft-section": "Knob & Nut",
-              "description": "Metric hex nut/bolt-head pocket and shaft bore."
+              "description": "Metric or US hex nut/bolt-head pocket and shaft bore."
             },
             "outer_diameter": {
               "type": "number",

@@ -1,0 +1,17 @@
+{
+  "entry": "thumb-nut",
+  "description": "Create a fluted star thumb knob with a 1/4-20 UNC hex nut pocket.",
+  "params": {
+    "nut_size": "1/4-20"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "nut_size": "1/4-20"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

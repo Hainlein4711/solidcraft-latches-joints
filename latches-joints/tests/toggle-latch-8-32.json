@@ -1,0 +1,17 @@
+{
+  "entry": "toggle-latch",
+  "description": "Create a toggle latch with #8-32 UNC mounting screw holes.",
+  "params": {
+    "screw_size": "#8-32"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "screw_size": "#8-32"
+      }
+    },
+    "model": {
+      "body_count": 2
+    }
+  }
+}

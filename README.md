@@ -22,9 +22,9 @@ All five tools are in the **Latches & Joints** drop-down.
 
 | Tool | In the Latches & Joints drop-down | Description |
 |---|---|---|
-| `toggle-latch` | **Over-Center Toggle Latch** | Two-piece toggle latch (`Toggle Latch Base` + `Toggle Latch Catch`) with M3/M4/M5 mounting holes and pivot clevis. |
+| `toggle-latch` | **Over-Center Toggle Latch** | Two-piece toggle latch (`Toggle Latch Base` + `Toggle Latch Catch`) with `M3`/`M4`/`M5` or `#6-32`/`#8-32`/`#10-24` mounting holes and pivot clevis. |
 | `detent-hinge` | **Heavy-Duty Leaf Hinge** | Interleaved 3/5/7-knuckle leaf hinge (`Hinge Leaf A` + `Hinge Leaf B`) with configurable pin diameter and print clearance. |
-| `thumb-nut` | **Fluted Star Thumb Knob** | Ergonomic 5–10 lobe star grip knob with recessed metric hex nut pocket (`M3`–`M8`). |
+| `thumb-nut` | **Fluted Star Thumb Knob** | Ergonomic 5–10 lobe star grip knob with recessed metric or US hex nut pocket (`M3`–`M8`, `#6-32`–`1/4-20`). |
 | `ball-joint` | **Ball-and-Socket Joint** | Two-piece ball stud with flange + slotted snap-fit socket (`Ball Stud` + `Ball Socket`). |
 | `cam-lock` | **Quarter-Turn Panel Cam Lock** | Panel-mount quarter-turn knob + M4-fastened locking cam pawl (`Cam Knob` + `Cam Pawl`). |
 

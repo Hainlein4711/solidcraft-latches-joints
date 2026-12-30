@@ -22,13 +22,24 @@ fn nut_dims(size: &str) -> (f64, f64, f64) {
         "m4" => (4.4, 7.0, 3.4),
         "m6" => (6.5, 10.0, 5.2),
         "m8" => (8.6, 13.0, 6.8),
+        "#6-32" => (3.8, 7.94, 2.8),
+        "#8-32" => (4.5, 8.73, 3.2),
+        "#10-24" => (5.1, 9.53, 3.3),
+        "1/4-20" => (6.7, 11.11, 5.6),
         _ => (5.4, 8.0, 4.2), // m5
     }
 }
 
 pub fn request(params: &Value) -> Result<Request, PlanError> {
     Ok(Request {
-        nut_size: common::choice(params, "nut_size", "m5", &["m3", "m4", "m5", "m6", "m8"])?,
+        nut_size: common::choice(
+            params,
+            "nut_size",
+            "m5",
+            &[
+                "m3", "m4", "m5", "m6", "m8", "#6-32", "#8-32", "#10-24", "1/4-20",
+            ],
+        )?,
         outer_diameter: common::number(params, "outer_diameter", 28.0, (16.0, 60.0))?,
         height: common::number(params, "height", 12.0, (8.0, 28.0))?,
         lobes: common::integer(params, "lobes", 6, (5, 10))?,
@@ -125,5 +136,8 @@ mod tests {
         let r = request(&json!({})).unwrap();
         assert_eq!(r.nut_size, "m5");
         assert!(steps(&r, 0.0).len() >= 9);
+        let r_us = request(&json!({"nut_size": "1/4-20"})).unwrap();
+        assert_eq!(r_us.nut_size, "1/4-20");
+        assert!(steps(&r_us, 0.0).len() >= 9);
     }
 }
