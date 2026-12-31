@@ -4,7 +4,7 @@
 
 Parametric 3D-printable latches, hinges, fluted star thumb knobs, ball-and-socket joints, and quarter-turn panel cam locks in clean-room Rust/WebAssembly.
 
-**Requires SolidCraft 0.68.0 or newer.** If the install fails, update SolidCraft first.
+**Requires SolidCraft 0.70.0 or newer.** If the install fails, update SolidCraft first.
 
 ## Install
 

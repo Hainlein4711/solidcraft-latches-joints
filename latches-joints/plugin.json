@@ -1,11 +1,13 @@
 {
   "id": "latches-joints",
   "name": "Latches & Joints",
-  "version": "0.2.0",
-  "min_host_version": "0.68.0",
+  "version": "0.3.0",
+  "min_host_version": "0.70.0",
   "description": "Parametric 3D-printable latches, hinges, fluted star thumb knobs, ball-and-socket joints, and quarter-turn panel cam locks.",
   "capabilities": [
-    "commands@0.2"
+    "commands@0.2",
+    "storage@0.1",
+    "forms@0.1"
   ],
   "updates": {
     "github": "Hainlein4711/solidcraft-latches-joints"
@@ -21,7 +23,8 @@
       "solid.cylinder",
       "solid.extrude",
       "solid.revolve",
-      "view.fit"
+      "view.fit",
+      "plugin.preview"
     ],
     "ribbon_groups": [
       {
@@ -32,7 +35,8 @@
           "detent-hinge",
           "thumb-nut",
           "ball-joint",
-          "cam-lock"
+          "cam-lock",
+          "edit-last"
         ]
       }
     ],
@@ -414,12 +418,25 @@
             }
           }
         }
+      },
+      {
+        "name": "edit-last",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Edit Last Part",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Reopen Last Dialog",
+          "x-solidcraft-icon": "icons/edit-last.svg",
+          "properties": {}
+        }
       }
     ],
     "limits": {
       "fuel": 1000000000,
       "memory_mib": 64,
       "deadline_ms": 10000
-    }
+    },
+    "data_format": 1
   }
 }

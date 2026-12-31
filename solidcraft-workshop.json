@@ -3,9 +3,9 @@
   "id": "latches-joints",
   "name": "Latches & Joints",
   "kind": "plugin",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "licence": "Apache-2.0",
-  "min_app_version": "0.68.0",
+  "min_app_version": "0.70.0",
   "summary": "Parametric 3D-printable latches, hinges, fluted star thumb knobs, ball-and-socket joints, and quarter-turn panel cam locks.",
   "description": "README.md",
   "category": "mechanical",
@@ -22,13 +22,37 @@
   ],
   "permissions": [],
   "files": [
-    { "asset": "latches-joints-0.2.0.zip", "role": "package" },
-    { "path": "images/workshop-card.png", "role": "image" },
-    { "path": "images/toggle-latch.png", "role": "image" },
-    { "path": "images/detent-hinge.png", "role": "image" },
-    { "path": "images/thumb-nut.png", "role": "image" },
-    { "path": "images/thumb-nut-m8.png", "role": "image" },
-    { "path": "images/ball-joint.png", "role": "image" },
-    { "path": "images/cam-lock.png", "role": "image" }
+    {
+      "asset": "latches-joints-0.3.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/toggle-latch.png",
+      "role": "image"
+    },
+    {
+      "path": "images/detent-hinge.png",
+      "role": "image"
+    },
+    {
+      "path": "images/thumb-nut.png",
+      "role": "image"
+    },
+    {
+      "path": "images/thumb-nut-m8.png",
+      "role": "image"
+    },
+    {
+      "path": "images/ball-joint.png",
+      "role": "image"
+    },
+    {
+      "path": "images/cam-lock.png",
+      "role": "image"
+    }
   ]
 }
